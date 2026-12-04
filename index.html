@@ -1,0 +1,1221 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repuestos Bolivia | Todo para tu Vehículo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Ocultar barra de desplazamiento en contenedores horizontales */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-header {
+            background: rgba(15, 23, 42, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        /* Textura sutil de fibra de carbono / rejilla metálica oscura */
+        .dark-carbon-bg {
+            background-color: #0b1120;
+            background-image: 
+                radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
+                radial-gradient(rgba(245, 158, 11, 0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+    </style>
+</head>
+<body class="dark-carbon-bg text-slate-900 pb-16 min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER STICKY CON LOGO CENTRADO ==================== -->
+    <header class="glass-header text-white sticky top-0 z-40 shadow-lg border-b border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 pt-3 pb-2.5 flex flex-col gap-2.5">
+            <!-- Fila Superior: Botón Inicio (izq) | Logo Inventado Centrado | Carrito (der) -->
+            <div class="grid grid-cols-3 items-center">
+                <!-- Izquierda: Acceso rápido a marcas -->
+                <div class="flex items-center justify-start">
+                    <button onclick="navigateTo('home')" class="flex items-center space-x-1.5 text-slate-300 hover:text-amber-400 text-xs font-bold bg-slate-800/80 px-2.5 py-2 rounded-xl border border-slate-700/80 active:scale-95 transition">
+                        <i data-lucide="layout-grid" class="w-4 h-4 text-amber-400"></i>
+                        <span class="hidden sm:inline">Marcas</span>
+                    </button>
+                </div>
+
+                <!-- Centro Superior: Logotipo Exclusivo RepuestosBO -->
+                <button onclick="navigateTo('home')" class="flex flex-col items-center justify-center focus:outline-none group mx-auto">
+                    <div class="flex items-center space-x-2">
+                        <!-- Isotipo SVG Automotriz (Pistón / Engranaje + Escudo) -->
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-600 p-0.5 shadow-lg shadow-amber-500/20 group-active:scale-95 transition">
+                            <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+                                <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <h1 class="font-black text-base sm:text-xl tracking-tight leading-none text-white">
+                                AUTO<span class="text-amber-400">PARTES</span><span class="text-xs font-extrabold text-emerald-400 ml-0.5">BO</span>
+                            </h1>
+                            <p class="text-[9px] text-slate-400 font-semibold tracking-widest uppercase mt-0.5">Oruro • Bolivia 🇧🇴</p>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Derecha: Botón Carrito -->
+                <div class="flex items-center justify-end">
+                    <button onclick="toggleCart(true)" class="relative bg-slate-800 hover:bg-slate-700 active:scale-95 transition p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-700 flex items-center space-x-1.5">
+                        <i data-lucide="shopping-cart" class="w-4 h-4 sm:w-5 sm:h-5 text-amber-400"></i>
+                        <span class="hidden sm:inline text-xs font-bold">Cotizar</span>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-red-600 text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full shadow">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Fila Inferior: Buscador rápido de ancho completo -->
+            <div class="relative w-full max-w-xl mx-auto">
+                <input type="text" id="global-search" oninput="handleSearch(this.value)" placeholder="Buscar por repuesto, código, marca o número (#101)..." class="w-full bg-slate-900/95 text-white placeholder-slate-400 text-xs rounded-xl pl-9 pr-8 py-2 border border-slate-700/90 focus:outline-none focus:border-amber-500">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2"></i>
+                <button id="clear-search" onclick="clearSearch()" class="hidden text-slate-400 hover:text-white absolute right-2.5 top-2">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+    <main class="max-w-5xl mx-auto px-4 pt-4 flex-1 w-full">
+
+        <!-- VISTA 1: PÁGINA PRINCIPAL (SELECCIÓN DE MARCAS) -->
+        <section id="view-home" class="space-y-6">
+            
+            <!-- Banner Hero Móvil con Foto de Portada -->
+            <div class="rounded-2xl p-5 sm:p-7 text-white shadow-2xl relative overflow-hidden border border-slate-700/80 min-h-[210px] flex items-center">
+                <!-- Foto de portada automotriz -->
+                <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80" alt="Portada Repuestos Automotrices" class="absolute inset-0 w-full h-full object-cover object-center">
+                <!-- Capa oscura degradada para legibilidad -->
+                <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/85 to-slate-900/65"></div>
+
+                <div class="relative z-10 max-w-md">
+                    <span class="inline-block bg-amber-500/20 text-amber-400 border border-amber-500/40 text-[11px] font-bold px-2.5 py-1 rounded-full mb-2.5 backdrop-blur-sm">
+                        CASA MATRIZ ORURO • ENVÍOS A TODA BOLIVIA
+                    </span>
+                    <h2 class="text-xl sm:text-3xl font-black leading-tight mb-2 tracking-tight">
+                        Encuentra el repuesto exacto para tu vehículo
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
+                        Selecciona la marca de tu auto, minibús o camión para entrar a su catálogo exclusivo y pedir cotización inmediata.
+                    </p>
+                    <a href="https://wa.me/59164242297?text=Hola%20AutoPartesBO,%20necesito%20consultar%20por%20un%20repuesto." target="_blank" class="inline-flex items-center space-x-2 bg-emerald-600 hover:bg-emerald-500 active:scale-95 transition text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Consulta rápida al 64242297</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Título de Sección Marcas -->
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-extrabold text-white">Marcas Disponibles</h3>
+                    <p class="text-xs text-slate-400">Toca una marca para ingresar a su subpágina</p>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-xs font-bold text-amber-400 bg-amber-500/15 border border-amber-500/30 px-3 py-1 rounded-lg">10 Marcas</span>
+                </div>
+            </div>
+
+            <!-- Grid de 10 Marcas (Optimizado para Celular: 2 columnas en móvil, 3-5 en tablet/desktop) -->
+            <div id="brands-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
+                <!-- 1. TOYOTA -->
+                <button onclick="navigateTo('brand', 'toyota')" class="group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-amber-500/60 shadow-xl text-left flex flex-col justify-end h-44 sm:h-48 transition active:scale-95 focus:outline-none">
+                    <img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/f59e0b?text=TOYOTA';" alt="TOYOTA" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 opacity-80">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-transparent"></div>
+                    <span data-brand-count="toyota" class="absolute top-2.5 right-2.5 bg-slate-950/85 text-amber-400 border border-amber-500/30 text-[10px] font-bold px-2 py-0.5 rounded-lg backdrop-blur-sm">Catálogo</span>
+                    <div class="relative z-10 p-3.5 w-full">
+                        <span class="block text-[9px] font-bold uppercase tracking-wider text-amber-400 mb-0.5">Japonesa • Alta Demanda</span>
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-black text-white text-base sm:text-lg tracking-tight">TOYOTA</h4>
+                            <div class="bg-amber-500 text-slate-950 p-1 rounded-lg group-hover:translate-x-0.5 transition-transform">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-300 line-clamp-1 mt-0.5">Hilux, Corolla, Noah, Ipsum, Rav4</p>
+                    </div>
+                </button>
+
+                <!-- 2. SUZUKI -->
+                <button onclick="navigateTo('brand', 'suzuki')" class="group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-amber-500/60 shadow-xl text-left flex flex-col justify-end h-44 sm:h-48 transition active:scale-95 focus:outline-none">
+                    <img src="https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/f59e0b?text=SUZUKI';" alt="SUZUKI" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 opacity-80">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-transparent"></div>
+                    <span data-brand-count="suzuki" class="absolute top-2.5 right-2.5 bg-slate-950/85 text-amber-400 border border-amber-500/30 text-[10px] font-bold px-2 py-0.5 rounded-lg backdrop-blur-sm">Catálogo</span>
+                    <div class="relative z-10 p-3.5 w-full">
+                        <span class="block text-[9px] font-bold uppercase tracking-wider text-amber-400 mb-0.5">Japonesa • Económica</span>
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-black text-white text-base sm:text-lg tracking-tight">SUZUKI</h4>
+                            <div class="bg-amber-500 text-slate-950 p-1 rounded-lg group-hover:translate-x-0.5 transition-transform">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-300 line-clamp-1 mt-0.5">Swift, Vitara, Grand Vitara, Jimny, Alto</p>
+                    </div>
+                </button>
+
+                <!-- 3. NISSAN -->
+                <button onclick="navigateTo('brand', 'nissan')" class="group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-amber-500/60 shadow-xl text-left flex flex-col justify-end h-44 sm:h-48 transition active:scale-95 focus:outline-none">
+                    <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/f59e0b?text=NISSAN';" alt="NISSAN" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 opacity-80">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-transparent"></div>
+                    <span data-brand-count="nissan" class="absolute top-2.5 right-2.5 bg-slate-950/85 text-amber-400 border border-amber-500/30 text-[10px] font-bold px-2 py-0.5 rounded-lg backdrop-blur-sm">Catálogo</span>
+                    <div class="relative z-10 p-3.5 w-full">
+                        <span class="block text-[9px] font-bold uppercase tracking-wider text-amber-400 mb-0.5">Japonesa • Trabajo y Ciudad</span>
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-black text-white text-base sm:text-lg tracking-tight">NISSAN</h4>
+                            <div class="bg-amber-500 text-slate-950 p-1 rounded-lg group-hover:translate-x-0.5 transition-transform">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-300 line-clamp-1 mt-0.5">Frontier, Navara, X-Trail, Qashqai, Caravan</p>
+                    </div>
+                </button>
+
+                <!-- 4. HYUNDAI -->
+                <button onclick="navigateTo('brand', 'hyundai')" class="group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-amber-500/60 shadow-xl text-left flex flex-col justify-end h-44 sm:h-48 transition active:scale-95 focus:outline-none">
+                    <img src="https://images.unsplash.com/photo-1629897048514-3dd7414fe72a?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/f59e0b?text=HYUNDAI';" alt="HYUNDAI" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 opacity-80">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-transparent"></div>
+                    <span data-brand-count="hyundai" class="absolute top-2.5 right-2.5 bg-slate-950/85 text-amber-400 border border-amber-500/30 text-[10px] font-bold px-2 py-0.5 rounded-lg backdrop-blur-sm">Catálogo</span>
+                    <div class="relative z-10 p-3.5 w-full">
+                        <span class="block text-[9px] font-bold uppercase tracking-wider text-amber-400 mb-0.5">Coreana • Confort</span>
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-black text-white text-base sm:text-lg tracking-tight">HYUNDAI</h4>
+                            <div class="bg-amber-500 text-slate-950 p-1 rounded-lg group-hover:translate-x-0.5 transition-transform">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-300 line-clamp-1 mt-0.5">Tucson, Santa Fe, Accent, H1, Porter</p>
+                    </div>
+                </button>
+
+                <!-- 5. FOTON -->
+                <button onclick="navigateTo('brand', 'foton')" class="group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-amber-500/60 shadow-xl text-left flex flex-col justify-end h-44 sm:h-48 transition active:scale-95 focus:outline-none">
+                    <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/f59e0b?text=FOTON';" alt="FOTON" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 opacity-80">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-transparent"></div>
+                    <span data-brand-count="foton" class="absolute top-2.5 right-2.5 bg-slate-950/85 text-amber-400 border border-amber-500/30 text-[10px] font-bold px-2 py-0.5 rounded-lg backdrop-blur-sm">Catálogo</span>
+                    <div class="relative z-10 p-3.5 w-full">
+                        <span class="block text-[9px] font-bold uppercase tracking-wider text-amber-400 mb-0.5">Comercial • Minibuses y Carga</span>
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-black text-white text-base sm:text-lg tracking-tight">FOTON</h4>
+                            <div class="bg-amber-500 text-slate-950 p-1 rounded-lg group-hover:translate-x-0.5 transition-transform">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-300 line-clamp-1 mt-0.5">View CS2, Tunland, Aumark, Gratour</p>
+                    </div>
+                </button>
+
+                <!-- 6. KING LONG -->
+                <button onclick="navigateTo('brand', 'kinglong')" class="group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-amber-500/60 shadow-xl text-left flex flex-col justify-end h-44 sm:h-48 transition active:scale-95 focus:outline-none">
+                    <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/f59e0b?text=KING+LONG';" alt="KING LONG" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 opacity-80">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-transparent"></div>
+                    <span data-brand-count="kinglong" class="absolute top-2.5 right-2.5 bg-slate-950/85 text-amber-400 border border-amber-500/30 text-[10px] font-bold px-2 py-0.5 rounded-lg backdrop-blur-sm">Catálogo</span>
+                    <div class="relative z-10 p-3.5 w-full">
+                        <span class="block text-[9px] font-bold uppercase tracking-wider text-amber-400 mb-0.5">Transporte • Minibuses y Buses</span>
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-black text-white text-base sm:text-lg tracking-tight">KING LONG</h4>
+                            <div class="bg-amber-500 text-slate-950 p-1 rounded-lg group-hover:translate-x-0.5 transition-transform">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-300 line-clamp-1 mt-0.5">Kingwin, XMQ6531, Joylong, Minibús</p>
+                    </div>
+                </button>
+
+                <!-- 7. FORD -->
+                <button onclick="navigateTo('brand', 'ford')" class="group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-amber-500/60 shadow-xl text-left flex flex-col justify-end h-44 sm:h-48 transition active:scale-95 focus:outline-none">
+                    <img src="https://images.unsplash.com/photo-1551830820-330a71b99659?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/f59e0b?text=FORD';" alt="FORD" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 opacity-80">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-transparent"></div>
+                    <span data-brand-count="ford" class="absolute top-2.5 right-2.5 bg-slate-950/85 text-amber-400 border border-amber-500/30 text-[10px] font-bold px-2 py-0.5 rounded-lg backdrop-blur-sm">Catálogo</span>
+                    <div class="relative z-10 p-3.5 w-full">
+                        <span class="block text-[9px] font-bold uppercase tracking-wider text-amber-400 mb-0.5">Americana • Potencia 4x4</span>
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-black text-white text-base sm:text-lg tracking-tight">FORD</h4>
+                            <div class="bg-amber-500 text-slate-950 p-1 rounded-lg group-hover:translate-x-0.5 transition-transform">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-300 line-clamp-1 mt-0.5">Ranger, F-150, Explorer, Escape</p>
+                    </div>
+                </button>
+
+                <!-- 8. VOLKSWAGEN -->
+                <button onclick="navigateTo('brand', 'volkswagen')" class="group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-amber-500/60 shadow-xl text-left flex flex-col justify-end h-44 sm:h-48 transition active:scale-95 focus:outline-none">
+                    <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/f59e0b?text=VOLKSWAGEN';" alt="VOLKSWAGEN" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 opacity-80">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-transparent"></div>
+                    <span data-brand-count="volkswagen" class="absolute top-2.5 right-2.5 bg-slate-950/85 text-amber-400 border border-amber-500/30 text-[10px] font-bold px-2 py-0.5 rounded-lg backdrop-blur-sm">Catálogo</span>
+                    <div class="relative z-10 p-3.5 w-full">
+                        <span class="block text-[9px] font-bold uppercase tracking-wider text-amber-400 mb-0.5">Alemana • Precisión</span>
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-black text-white text-base sm:text-lg tracking-tight">VOLKSWAGEN</h4>
+                            <div class="bg-amber-500 text-slate-950 p-1 rounded-lg group-hover:translate-x-0.5 transition-transform">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-300 line-clamp-1 mt-0.5">Amarok, Gol, Saveiro, Tiguan, Jetta</p>
+                    </div>
+                </button>
+
+                <!-- 9. MERCEDES-BENZ -->
+                <button onclick="navigateTo('brand', 'mercedes-benz')" class="group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-amber-500/60 shadow-xl text-left flex flex-col justify-end h-44 sm:h-48 transition active:scale-95 focus:outline-none">
+                    <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/f59e0b?text=MERCEDES-BENZ';" alt="MERCEDES-BENZ" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 opacity-80">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-transparent"></div>
+                    <span data-brand-count="mercedes-benz" class="absolute top-2.5 right-2.5 bg-slate-950/85 text-amber-400 border border-amber-500/30 text-[10px] font-bold px-2 py-0.5 rounded-lg backdrop-blur-sm">Catálogo</span>
+                    <div class="relative z-10 p-3.5 w-full">
+                        <span class="block text-[9px] font-bold uppercase tracking-wider text-amber-400 mb-0.5">Alemana • Carga y Vans</span>
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-black text-white text-base sm:text-lg tracking-tight">MERCEDES-BENZ</h4>
+                            <div class="bg-amber-500 text-slate-950 p-1 rounded-lg group-hover:translate-x-0.5 transition-transform">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-300 line-clamp-1 mt-0.5">Sprinter, Actros, Accelo, Atego</p>
+                    </div>
+                </button>
+
+                <!-- 10. VOLVO -->
+                <button onclick="navigateTo('brand', 'volvo')" class="group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-amber-500/60 shadow-xl text-left flex flex-col justify-end h-44 sm:h-48 transition active:scale-95 focus:outline-none">
+                    <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/f59e0b?text=VOLVO';" alt="VOLVO" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 opacity-80">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-transparent"></div>
+                    <span data-brand-count="volvo" class="absolute top-2.5 right-2.5 bg-slate-950/85 text-amber-400 border border-amber-500/30 text-[10px] font-bold px-2 py-0.5 rounded-lg backdrop-blur-sm">Catálogo</span>
+                    <div class="relative z-10 p-3.5 w-full">
+                        <span class="block text-[9px] font-bold uppercase tracking-wider text-amber-400 mb-0.5">Sueca • Transporte Pesado</span>
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-black text-white text-base sm:text-lg tracking-tight">VOLVO</h4>
+                            <div class="bg-amber-500 text-slate-950 p-1 rounded-lg group-hover:translate-x-0.5 transition-transform">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-300 line-clamp-1 mt-0.5">FH12, FH16, FM, VM, Buses B12R</p>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Banner Informativo de Confianza -->
+            <div class="grid grid-cols-3 gap-2 bg-slate-900/90 p-3.5 rounded-2xl border border-slate-800 shadow-lg text-center">
+                <div class="flex flex-col items-center">
+                    <div class="bg-blue-500/15 text-blue-400 p-2 rounded-xl mb-1">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-[11px] font-bold text-slate-100">Garantía Real</span>
+                    <span class="text-[10px] text-slate-400">Original y Alternativo</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="bg-amber-500/15 text-amber-400 p-2 rounded-xl mb-1">
+                        <i data-lucide="truck" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-[11px] font-bold text-slate-100">Envíos Express</span>
+                    <span class="text-[10px] text-slate-400">A los 9 departamentos</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="bg-emerald-500/15 text-emerald-400 p-2 rounded-xl mb-1">
+                        <i data-lucide="badge-dollar-sign" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-[11px] font-bold text-slate-100">Mejor Precio</span>
+                    <span class="text-[10px] text-slate-400">Cotización en minutos</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISTA 2: SUBPÁGINA DE MARCA / RESULTADOS DE BÚSQUEDA -->
+        <section id="view-brand" class="hidden space-y-4">
+            
+            <!-- Banner de Cabecera de la Subpágina de Marca -->
+            <div id="brand-subpage-banner" class="relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 shadow-xl p-4 sm:p-5">
+                <img id="subpage-cover-img" src="" alt="Marca" class="absolute inset-0 w-full h-full object-cover opacity-30">
+                <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/60"></div>
+                
+                <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center space-x-3">
+                        <button onclick="navigateTo('home')" class="flex items-center space-x-1.5 text-white font-bold text-xs sm:text-sm bg-slate-800/90 hover:bg-slate-700 border border-slate-700 px-3.5 py-2 rounded-xl transition active:scale-95 shrink-0">
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-amber-400"></i>
+                            <span>Todas las Marcas</span>
+                        </button>
+                        <div id="brand-header-badge">
+                            <!-- Nombre y modelos de marca dinámico -->
+                        </div>
+                    </div>
+                    <span id="brand-parts-count" class="text-xs font-bold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1.5 rounded-xl self-start sm:self-auto">
+                        0 repuestos
+                    </span>
+                </div>
+            </div>
+
+            <!-- Filtro de Categorías de Repuestos (Scroll Horizontal Táctil) -->
+            <div id="category-filters" class="flex items-center space-x-2 overflow-x-auto no-scrollbar py-1">
+                <!-- Botones de categorías generados por JS -->
+            </div>
+
+            <!-- Grid de Repuestos -->
+            <div id="parts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Tarjetas de repuestos generadas por JS -->
+            </div>
+
+            <!-- Mensaje cuando no hay resultados -->
+            <div id="no-results" class="hidden text-center py-12 bg-slate-900 rounded-2xl border border-slate-800">
+                <i data-lucide="search-x" class="w-12 h-12 text-slate-500 mx-auto mb-2"></i>
+                <h4 class="font-bold text-white">No encontramos ese repuesto en el catálogo</h4>
+                <p class="text-xs text-slate-400 mb-4 px-4">¡No te preocupes! Tenemos miles de ítems en almacén. Consúltanos directo por WhatsApp.</p>
+                <a href="https://wa.me/59164242297?text=Hola%20RepuestosBO,%20busco%20un%20repuesto%20que%20no%20vi%20en%20el%20cat%C3%A1logo." target="_blank" class="inline-flex items-center space-x-2 bg-emerald-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Preguntar al 64242297</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODAL DETALLE DE REPUESTO ==================== -->
+    <div id="part-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl transform transition-all max-h-[90vh] flex flex-col">
+            <!-- Imagen del modal -->
+            <div class="relative h-56 sm:h-64 bg-slate-100">
+                <img id="modal-img" src="" alt="Repuesto" class="w-full h-full object-cover">
+                <button onclick="closePartModal()" class="absolute top-3 right-3 bg-slate-900/75 text-white p-2 rounded-full hover:bg-slate-900 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <span id="modal-brand-tag" class="absolute bottom-3 left-3 bg-slate-900/90 text-amber-400 text-xs font-bold px-3 py-1 rounded-lg"></span>
+            </div>
+            
+            <!-- Cuerpo del modal -->
+            <div class="p-5 overflow-y-auto space-y-4">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span id="modal-category" class="text-[11px] font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2 py-0.5 rounded"></span>
+                        <span id="modal-code" class="text-xs font-mono text-slate-400"></span>
+                    </div>
+                    <h3 id="modal-title" class="text-xl font-extrabold text-slate-900"></h3>
+                    <p id="modal-price" class="text-2xl font-black text-emerald-600 mt-1"></p>
+                </div>
+
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2">
+                    <h4 class="text-xs font-bold text-slate-700 uppercase">Especificaciones y Compatibilidad</h4>
+                    <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+                    <div class="pt-1 flex items-center space-x-2 text-xs text-slate-500">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>
+                        <span id="modal-compatibility"></span>
+                    </div>
+                </div>
+
+                <!-- Botones de acción en Modal -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                    <button id="modal-add-btn" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-4 rounded-xl flex items-center justify-center space-x-2 active:scale-95 transition">
+                        <i data-lucide="shopping-cart" class="w-4 h-4 text-amber-400"></i>
+                        <span>Agregar al Carrito</span>
+                    </button>
+                    <a id="modal-wa-btn" href="#" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-4 rounded-xl flex items-center justify-center space-x-2 active:scale-95 transition">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Cotizar Directo</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== DRAWER CARRITO DE COMPRAS ==================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex justify-end">
+        <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+            <!-- Header Carrito -->
+            <div class="p-4 bg-slate-900 text-white flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-amber-400"></i>
+                    <h3 class="font-bold text-base">Tu Lista de Cotización</h3>
+                </div>
+                <button onclick="toggleCart(false)" class="p-1.5 bg-slate-800 rounded-lg hover:bg-slate-700">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Lista de productos en carrito -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-3">
+                <!-- Items generados por JS -->
+            </div>
+
+            <!-- Footer Carrito: Datos del Cliente + Botón WhatsApp -->
+            <div id="cart-footer" class="p-4 bg-slate-50 border-t border-slate-200 space-y-3">
+                <!-- Datos opcionales para cotización más rápida -->
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" id="client-name" placeholder="Tu Nombre (Opcional)" class="text-xs bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-amber-500">
+                    <select id="client-city" class="text-xs bg-white border border-slate-300 rounded-xl px-2.5 py-2 focus:outline-none focus:border-amber-500 text-slate-700">
+                        <option value="La Paz / El Alto">La Paz / El Alto</option>
+                        <option value="Santa Cruz">Santa Cruz</option>
+                        <option value="Cochabamba">Cochabamba</option>
+                        <option value="Oruro">Oruro</option>
+                        <option value="Potosí">Potosí</option>
+                        <option value="Chuquisaca">Chuquisaca</option>
+                        <option value="Tarija">Tarija</option>
+                        <option value="Beni">Beni</option>
+                        <option value="Pando">Pando</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center justify-between text-sm font-bold text-slate-800 pt-1">
+                    <span>Total Estimado:</span>
+                    <span id="cart-total" class="text-xl font-black text-slate-900">Bs 0.00</span>
+                </div>
+
+                <button onclick="sendWhatsAppQuote()" class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-95 transition text-white font-extrabold py-3.5 px-4 rounded-xl shadow-lg flex items-center justify-center space-x-2">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                    <span>Pedir Cotización por WhatsApp</span>
+                </button>
+                <p class="text-[11px] text-center text-slate-500">Se enviará tu pedido al WhatsApp oficial: <strong>64242297</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NOTIFICACIÓN TOAST ==================== -->
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl border border-slate-700 flex items-center space-x-2 opacity-0 pointer-events-none transition-opacity duration-300">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toast-msg">Agregado al carrito</span>
+    </div>
+
+    <!-- ==================== BOTÓN FLOTANTE WHATSAPP ==================== -->
+    <a href="https://wa.me/59164242297?text=Hola%20AutoPartesBO,%20quisiera%20cotizar%20un%20repuesto." target="_blank" aria-label="WhatsApp" class="fixed bottom-12 right-4 z-30 bg-emerald-500 hover:bg-emerald-600 active:scale-90 transition text-white p-3.5 rounded-full shadow-2xl flex items-center space-x-2 border-2 border-white">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+        <span class="text-xs font-extrabold pr-1 hidden sm:inline">64242297</span>
+    </a>
+
+    <!-- ==================== FOOTER MUY DELGADO ==================== -->
+    <footer class="mt-8 bg-slate-950/95 border-t border-slate-800/90 text-slate-400 py-2.5 px-4 text-center z-20">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3 text-[11px] leading-tight">
+            <span class="font-bold text-slate-200 flex items-center justify-center gap-1">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+                <span>ORURO - Calle Cochabamba #1024, esquina La Plata</span>
+            </span>
+            <span class="hidden sm:inline text-slate-600">•</span>
+            <span class="text-slate-400">AutoPartesBO 🇧🇴 | Pedidos: <strong class="text-emerald-400">64242297</strong></span>
+        </div>
+    </footer>
+
+    <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+    <script>
+        // Número de WhatsApp Bolivia (+591)
+        const WHATSAPP_PHONE = "59164242297";
+
+        // Pega aquí el enlace CSV publicado desde tu Google Sheets para actualización automática:
+        const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT5mtkd3Q_3oqcahMgXiDgTBnm7zD1SjY1kNVm0KdH94gCXuImg-5txfzl6blOD_41I473oJeS1tonZ/pub?output=csv"; 
+        const IMAGES_FOLDER = "imagenes/";
+
+        // Base de datos de las 10 marcas (cada una con su propia subpágina)
+        const BRANDS = [
+            {
+                id: "toyota",
+                name: "TOYOTA",
+                tag: "Japonesa • Alta Demanda",
+                models: "Hilux, Corolla, Noah, Ipsum, Rav4, Land Cruiser",
+                image: "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: "suzuki",
+                name: "SUZUKI",
+                tag: "Japonesa • Económica",
+                models: "Swift, Vitara, Grand Vitara, Jimny, Alto, Carry",
+                image: "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: "nissan",
+                name: "NISSAN",
+                tag: "Japonesa • Trabajo y Ciudad",
+                models: "Frontier, Navara, X-Trail, Qashqai, Sentra, Caravan",
+                image: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: "hyundai",
+                name: "HYUNDAI",
+                tag: "Coreana • Confort",
+                models: "Tucson, Santa Fe, Accent, Elantra, H1, Porter",
+                image: "https://images.unsplash.com/photo-1629897048514-3dd7414fe72a?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: "foton",
+                name: "FOTON",
+                tag: "Comercial • Minibuses y Carga",
+                models: "View CS2, Tunland, Aumark, Gratour, Ollin",
+                image: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: "kinglong",
+                name: "KING LONG",
+                tag: "Transporte • Minibuses y Buses",
+                models: "Kingwin, XMQ6531, Joylong, Minibús 15 Pasajeros",
+                image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: "ford",
+                name: "FORD",
+                tag: "Americana • Potencia 4x4",
+                models: "Ranger, F-150, Explorer, Escape, EcoSport",
+                image: "https://images.unsplash.com/photo-1551830820-330a71b99659?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: "volkswagen",
+                name: "VOLKSWAGEN",
+                tag: "Alemana • Precisión",
+                models: "Amarok, Gol, Saveiro, Tiguan, Jetta, Constellation",
+                image: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: "mercedes-benz",
+                name: "MERCEDES-BENZ",
+                tag: "Alemana • Carga y Vans",
+                models: "Sprinter, Actros, Accelo, Atego, Clase C",
+                image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: "volvo",
+                name: "VOLVO",
+                tag: "Sueca • Transporte Pesado",
+                models: "FH12, FH16, FM, VM, Buses B12R / B450R",
+                image: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        // Catálogo inicial de demostración (se reemplaza automáticamente al conectar Google Sheets)
+        let PARTS = [
+            {
+                number: "101",
+                id: "ty-101",
+                brand: "toyota",
+                category: "Frenos",
+                code: "TY-04465-0K240",
+                name: "Pastillas de Freno Delanteras Cerámicas",
+                price: 260,
+                compatibility: "Toyota Hilux Revo / Vigo 2012 - 2024",
+                desc: "Juego completo de pastillas delanteras compuesto cerámico de alto rendimiento, cero ruido y máxima durabilidad en rutas de montaña.",
+                fallbackImage: "https://placehold.co/600x400/1e293b/f59e0b?text=Repuesto+%23101+Toyota"
+            },
+            {
+                number: "102",
+                id: "ty-102",
+                brand: "toyota",
+                category: "Motor",
+                code: "TY-90915-YZZD4",
+                name: "Filtro de Aceite Original Toyota",
+                price: 85,
+                compatibility: "Hilux, Fortuner, Prado, Land Cruiser",
+                desc: "Elemento filtrante de alta retención de impurezas con válvula anti-retorno para proteger el motor desde el arranque en frío.",
+                fallbackImage: "https://placehold.co/600x400/1e293b/f59e0b?text=Repuesto+%23102+Toyota"
+            },
+            {
+                number: "103",
+                id: "sz-103",
+                brand: "suzuki",
+                category: "Suspensión",
+                code: "SZ-41601-71L00",
+                name: "Amortiguador Delantero a Gas",
+                price: 390,
+                compatibility: "Suzuki Swift / Dzire 2014 - 2023",
+                desc: "Amortiguador presurizado a gas para mayor estabilidad en curvas y absorción de impactos en calles empedradas.",
+                fallbackImage: "https://placehold.co/600x400/1e293b/f59e0b?text=Repuesto+%23103+Suzuki"
+            },
+            {
+                number: "104",
+                id: "ns-104",
+                brand: "nissan",
+                category: "Embrague",
+                code: "NS-30100-4KH0A",
+                name: "Kit de Embrague Completo (Disco + Prensa + Collarín)",
+                price: 1150,
+                compatibility: "Nissan Frontier NP300 / Navara 2.5",
+                desc: "Kit reforzado para trabajo pesado y carga, incluye disco con resortes de torsión, prensa de diafragma y rodamiento.",
+                fallbackImage: "https://placehold.co/600x400/1e293b/f59e0b?text=Repuesto+%23104+Nissan"
+            },
+            {
+                number: "105",
+                id: "hy-105",
+                brand: "hyundai",
+                category: "Motor",
+                code: "HY-24312-2E000",
+                name: "Kit de Distribución con Cadena y Tensores",
+                price: 780,
+                compatibility: "Hyundai Tucson / Elantra 2.0",
+                desc: "Conjunto completo de cadena de distribución, guías deslizantes y tensor hidráulico de precisión.",
+                fallbackImage: "https://placehold.co/600x400/1e293b/f59e0b?text=Repuesto+%23105+Hyundai"
+            },
+            {
+                number: "106",
+                id: "ft-106",
+                brand: "foton",
+                category: "Frenos",
+                code: "FT-P1350101",
+                name: "Disco de Freno Ventilado Delantero",
+                price: 420,
+                compatibility: "Foton View CS2 / Minibús 15P",
+                desc: "Disco ventilado de aleación térmica diseñado para transporte público continuo sin deformación por temperatura.",
+                fallbackImage: "https://placehold.co/600x400/1e293b/f59e0b?text=Repuesto+%23106+Foton"
+            },
+            {
+                number: "107",
+                id: "kl-107",
+                brand: "kinglong",
+                category: "Embrague",
+                code: "KL-1601-00412",
+                name: "Bomba Auxiliar de Embrague (Bombín)",
+                price: 240,
+                compatibility: "King Long Kingwin / Minibús 4Y - 491Q",
+                desc: "Cilindro esclavo de embrague con sellos reforzados de alta resistencia al líquido de frenos DOT4.",
+                fallbackImage: "https://placehold.co/600x400/1e293b/f59e0b?text=Repuesto+%23107+KingLong"
+            },
+            {
+                number: "108",
+                id: "fd-108",
+                brand: "ford",
+                category: "Suspensión",
+                code: "FD-EB3C-18045",
+                name: "Amortiguador Delantero Reforzado 4x4",
+                price: 680,
+                compatibility: "Ford Ranger 3.2 / 2.2 TDCi 2013 - 2023",
+                desc: "Amortiguador bitubo de vástago grueso ideal para caminos off-road y carga pesada.",
+                fallbackImage: "https://placehold.co/600x400/1e293b/f59e0b?text=Repuesto+%23108+Ford"
+            },
+            {
+                number: "109",
+                id: "vw-109",
+                brand: "volkswagen",
+                category: "Motor",
+                code: "VW-03L-115-562",
+                name: "Kit Filtros Mantenimiento (Aceite + Aire + Combustible)",
+                price: 490,
+                compatibility: "Volkswagen Amarok 2.0 TDI BiTurbo",
+                desc: "Pack completo para mantenimiento preventivo de 10.000 km con separador de agua de alta eficiencia.",
+                fallbackImage: "https://placehold.co/600x400/1e293b/f59e0b?text=Repuesto+%23109+VW"
+            },
+            {
+                number: "110",
+                id: "mb-110",
+                brand: "mercedes-benz",
+                category: "Frenos",
+                code: "MB-A9064210012",
+                name: "Pastillas de Freno con Sensor de Desgaste",
+                price: 540,
+                compatibility: "Mercedes-Benz Sprinter 415 / 515 CDI",
+                desc: "Juego de pastillas delanteras con testigo electrónico incluido para vehículos de transporte interdepartamental.",
+                fallbackImage: "https://placehold.co/600x400/1e293b/f59e0b?text=Repuesto+%23110+Mercedes"
+            },
+            {
+                number: "111",
+                id: "vl-111",
+                brand: "volvo",
+                category: "Motor",
+                code: "VL-20998807",
+                name: "Filtro Separador de Agua y Combustible Racor",
+                price: 360,
+                compatibility: "Volvo FH12 / FH16 / FM / VM",
+                desc: "Elemento filtrante de alto caudal con vaso colector para protección de inyectores electrónicos.",
+                fallbackImage: "https://placehold.co/600x400/1e293b/f59e0b?text=Repuesto+%23111+Volvo"
+            }
+        ];
+
+        // Variables globales de estado
+        let currentBrand = null;
+        let currentCategory = "Todos";
+        let searchQuery = "";
+        let cart = JSON.parse(localStorage.getItem("repuestosbo_cart") || "[]");
+
+        // Obtener ruta de imagen por número, enlace directo de Google Drive o respaldo
+        function getPartImageSrc(part) {
+            if (part.number) {
+                return `${IMAGES_FOLDER}${part.number}.jpg`;
+            }
+            return part.fallbackImage || "https://placehold.co/600x400/1e293b/f59e0b?text=Repuesto";
+        }
+
+        // Manejo inteligente de respaldo de imagen (intenta .jpg -> .png -> .jpeg -> imagen por defecto)
+        function handleImageFallback(imgEl, partNumber, fallbackUrl) {
+            const step = parseInt(imgEl.dataset.retry || "0", 10);
+            if (partNumber && step === 0) {
+                imgEl.dataset.retry = "1";
+                imgEl.src = `${IMAGES_FOLDER}${partNumber}.png`;
+            } else if (partNumber && step === 1) {
+                imgEl.dataset.retry = "2";
+                imgEl.src = `${IMAGES_FOLDER}${partNumber}.jpeg`;
+            } else {
+                imgEl.onerror = null;
+                imgEl.src = fallbackUrl;
+            }
+        }
+
+        function parseCSVToParts(csv) {
+            const lines = csv.split(/\r?\n/).filter(line => line.trim() !== "");
+            if (lines.length < 2) return [];
+
+            const splitRow = (row) => {
+                const res = [];
+                let cur = "";
+                let inQuotes = false;
+                for (let i = 0; i < row.length; i++) {
+                    const ch = row[i];
+                    if (ch === '"') {
+                        inQuotes = !inQuotes;
+                    } else if (ch === ',' && !inQuotes) {
+                        res.push(cur.trim());
+                        cur = "";
+                    } else {
+                        cur += ch;
+                    }
+                }
+                res.push(cur.trim());
+                return res;
+            };
+
+            const headers = splitRow(lines[0]).map(h => h.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
+            const idxNum = headers.findIndex(h => h.includes("num") || h.includes("id"));
+            const idxBrand = headers.findIndex(h => h.includes("marc"));
+            const idxCat = headers.findIndex(h => h.includes("cat"));
+            const idxCode = headers.findIndex(h => h.includes("cod"));
+            const idxName = headers.findIndex(h => h.includes("nom") || h.includes("repuesto"));
+            const idxPrice = headers.findIndex(h => h.includes("prec"));
+            const idxComp = headers.findIndex(h => h.includes("comp") || h.includes("mod"));
+            const idxDesc = headers.findIndex(h => h.includes("det") || h.includes("desc"));
+
+            const items = [];
+            for (let i = 1; i < lines.length; i++) {
+                const cols = splitRow(lines[i]);
+                if (cols.length < 3) continue;
+
+                const num = (idxNum >= 0 ? cols[idxNum] : String(i)).replace(/[^a-zA-Z0-9_-]/g, "");
+                const brandRaw = idxBrand >= 0 ? cols[idxBrand] : "";
+                const brandId = normalizeBrandId(brandRaw);
+                const name = idxName >= 0 ? cols[idxName] : "";
+                if (!brandId || !name) continue;
+
+                const priceRaw = idxPrice >= 0 ? cols[idxPrice].replace(/[^\d.,]/g, "").replace(",", ".") : "0";
+                const price = parseFloat(priceRaw) || 0;
+
+                items.push({
+                    number: num || String(i),
+                    id: `${brandId}-${num || i}`,
+                    brand: brandId,
+                    category: (idxCat >= 0 && cols[idxCat]) ? cols[idxCat] : "General",
+                    code: (idxCode >= 0 && cols[idxCode]) ? cols[idxCode] : `REF-${num || i}`,
+                    name: name,
+                    price: price,
+                    compatibility: (idxComp >= 0 && cols[idxComp]) ? cols[idxComp] : "Consultar modelo",
+                    desc: (idxDesc >= 0 && cols[idxDesc]) ? cols[idxDesc] : "Repuesto garantizado con envío desde Oruro a toda Bolivia.",
+                    fallbackImage: `https://placehold.co/600x400/1e293b/f59e0b?text=${encodeURIComponent(brandId.toUpperCase() + " #" + (num || i))}`
+                });
+            }
+            return items;
+        }
+
+        // ==================== RENDERIZADO DE MARCAS ====================
+        function renderBrands() {
+            const grid = document.getElementById("brands-grid");
+            if (!grid) return;
+
+            grid.innerHTML = BRANDS.map(brand => {
+                const count = PARTS.filter(p => p.brand === brand.id).length;
+                const fallbackBrandImg = `https://placehold.co/600x400/0f172a/f59e0b?text=${encodeURIComponent(brand.name)}`;
+                return `
+                    <button onclick="navigateTo('brand', '${brand.id}')" class="group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-amber-500/60 shadow-xl text-left flex flex-col justify-end h-44 sm:h-48 transition active:scale-95 focus:outline-none">
+                        <img src="${brand.image}" onerror="this.onerror=null; this.src='${fallbackBrandImg}';" alt="${brand.name}" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 opacity-80">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-transparent"></div>
+                        
+                        <span class="absolute top-2.5 right-2.5 bg-slate-950/85 text-amber-400 border border-amber-500/30 text-[10px] font-bold px-2 py-0.5 rounded-lg backdrop-blur-sm">
+                            ${count} ${count === 1 ? 'ítem' : 'ítems'}
+                        </span>
+
+                        <div class="relative z-10 p-3.5 w-full">
+                            <span class="block text-[9px] font-bold uppercase tracking-wider text-amber-400 mb-0.5">${brand.tag}</span>
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-black text-white text-base sm:text-lg tracking-tight">${brand.name}</h4>
+                                <div class="bg-amber-500 text-slate-950 p-1 rounded-lg group-hover:translate-x-0.5 transition-transform">
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                                </div>
+                            </div>
+                            <p class="text-[10px] text-slate-300 line-clamp-1 mt-0.5">${brand.models}</p>
+                        </div>
+                    </button>
+                `;
+            }).join("");
+
+            if (typeof lucide !== "undefined") {
+                lucide.createIcons();
+            }
+        }
+
+        // ==================== NAVEGACIÓN A SUBPÁGINAS ====================
+        function navigateTo(view, brandId = null) {
+            const homeView = document.getElementById("view-home");
+            const brandView = document.getElementById("view-brand");
+
+            if (view === "home") {
+                currentBrand = null;
+                currentCategory = "Todos";
+                searchQuery = "";
+                const searchInput = document.getElementById("global-search");
+                if (searchInput) searchInput.value = "";
+                document.getElementById("clear-search").classList.add("hidden");
+
+                brandView.classList.add("hidden");
+                homeView.classList.remove("hidden");
+                renderBrands();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                return;
+            }
+
+            if (view === "brand") {
+                currentBrand = brandId;
+                currentCategory = "Todos";
+                homeView.classList.add("hidden");
+                brandView.classList.remove("hidden");
+
+                const brandObj = BRANDS.find(b => b.id === brandId);
+                const coverImg = document.getElementById("subpage-cover-img");
+                const headerBadge = document.getElementById("brand-header-badge");
+
+                if (brandObj) {
+                    coverImg.src = brandObj.image;
+                    coverImg.onerror = () => { coverImg.src = `https://placehold.co/800x300/0f172a/f59e0b?text=${encodeURIComponent(brandObj.name)}`; };
+                    headerBadge.innerHTML = `
+                        <h2 class="text-lg sm:text-2xl font-black text-white tracking-tight">${brandObj.name}</h2>
+                        <p class="text-[11px] text-slate-300">${brandObj.models}</p>
+                    `;
+                } else {
+                    coverImg.src = "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80";
+                    headerBadge.innerHTML = `
+                        <h2 class="text-lg sm:text-2xl font-black text-white tracking-tight">Resultados de Búsqueda</h2>
+                        <p class="text-[11px] text-slate-300">Catálogo general en Bolivia</p>
+                    `;
+                }
+
+                renderCategoryFilters();
+                renderParts();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        }
+
+        // ==================== BUSCADOR GLOBAL ====================
+        function handleSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            const clearBtn = document.getElementById("clear-search");
+            if (searchQuery.length > 0) {
+                clearBtn.classList.remove("hidden");
+                if (document.getElementById("view-brand").classList.contains("hidden")) {
+                    navigateTo("brand", null);
+                } else {
+                    renderParts();
+                }
+            } else {
+                clearBtn.classList.add("hidden");
+                if (!currentBrand) {
+                    navigateTo("home");
+                } else {
+                    renderParts();
+                }
+            }
+        }
+
+        function clearSearch() {
+            document.getElementById("global-search").value = "";
+            handleSearch("");
+        }
+
+        // ==================== FILTROS Y CATÁLOGO DE REPUESTOS ====================
+        function renderCategoryFilters() {
+            const container = document.getElementById("category-filters");
+            const brandParts = currentBrand ? PARTS.filter(p => p.brand === currentBrand) : PARTS;
+            const categories = ["Todos", ...new Set(brandParts.map(p => p.category))];
+
+            container.innerHTML = categories.map(cat => {
+                const active = cat === currentCategory;
+                return `
+                    <button onclick="selectCategory('${cat}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${
+                        active 
+                        ? "bg-amber-500 text-slate-950 shadow-md" 
+                        : "bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700"
+                    }">
+                        ${cat}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectCategory(cat) {
+            currentCategory = cat;
+            renderCategoryFilters();
+            renderParts();
+        }
+
+        function renderParts() {
+            const grid = document.getElementById("parts-grid");
+            const noResults = document.getElementById("no-results");
+            const countBadge = document.getElementById("brand-parts-count");
+
+            const filtered = PARTS.filter(part => {
+                const matchBrand = currentBrand ? part.brand === currentBrand : true;
+                const matchCat = currentCategory === "Todos" ? true : part.category === currentCategory;
+                const matchSearch = !searchQuery || 
+                    part.name.toLowerCase().includes(searchQuery) ||
+                    part.code.toLowerCase().includes(searchQuery) ||
+                    part.compatibility.toLowerCase().includes(searchQuery) ||
+                    part.brand.toLowerCase().includes(searchQuery) ||
+                    String(part.number).includes(searchQuery);
+                return matchBrand && matchCat && matchSearch;
+            });
+
+            if (countBadge) {
+                countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'repuesto' : 'repuestos'}`;
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                noResults.classList.remove("hidden");
+                lucide.createIcons();
+                return;
+            }
+
+            noResults.classList.add("hidden");
+
+            grid.innerHTML = filtered.map(part => `
+                <div class="bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 hover:border-amber-500/40 shadow-lg flex flex-col justify-between transition">
+                    <div>
+                        <div onclick="openPartModal('${part.id}')" class="relative h-44 bg-slate-950 cursor-pointer overflow-hidden group">
+                            <img src="${getPartImageSrc(part)}" onerror="handleImageFallback(this, '${part.number}', '${part.fallbackImage}');" alt="${part.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <span class="absolute top-2.5 left-2.5 bg-slate-950/90 text-amber-400 border border-amber-500/30 text-[10px] font-extrabold px-2.5 py-1 rounded-lg">
+                                #${part.number} • ${part.category}
+                            </span>
+                            <span class="absolute bottom-2.5 right-2.5 bg-slate-950/85 text-slate-300 font-mono text-[10px] px-2 py-0.5 rounded">
+                                ${part.code}
+                            </span>
+                        </div>
+
+                        <div class="p-4">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">${part.brand}</span>
+                                <span class="text-base font-black text-emerald-400">Bs ${part.price.toFixed(2)}</span>
+                            </div>
+                            <h4 onclick="openPartModal('${part.id}')" class="font-bold text-white text-sm sm:text-base leading-snug cursor-pointer hover:text-amber-400 transition">
+                                ${part.name}
+                            </h4>
+                            <p class="text-xs text-slate-400 mt-1.5 line-clamp-2">
+                                <strong class="text-slate-300">Aplica:</strong> ${part.compatibility}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-4 pb-4 pt-1 flex items-center gap-2">
+                        <button onclick="openPartModal('${part.id}')" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">
+                            Detalle
+                        </button>
+                        <button onclick="addToCart('${part.id}')" class="flex-1 bg-amber-500 hover:bg-amber-400 active:scale-95 transition text-slate-950 font-extrabold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center space-x-1.5 shadow">
+                            <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                            <span>Agregar</span>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+
+            lucide.createIcons();
+        }
+
+        // ==================== MODAL DE DETALLE DE REPUESTO ====================
+        function openPartModal(partId) {
+            const part = PARTS.find(p => p.id === partId);
+            if (!part) return;
+
+            const modal = document.getElementById("part-modal");
+            const imgEl = document.getElementById("modal-img");
+            imgEl.dataset.retry = "0";
+            imgEl.onerror = function() {
+                handleImageFallback(this, part.number, part.fallbackImage);
+            };
+            imgEl.src = getPartImageSrc(part);
+
+            document.getElementById("modal-brand-tag").textContent = `#${part.number} • ${part.brand.toUpperCase()}`;
+            document.getElementById("modal-category").textContent = part.category;
+            document.getElementById("modal-code").textContent = `Cód: ${part.code}`;
+            document.getElementById("modal-title").textContent = part.name;
+            document.getElementById("modal-price").textContent = `Bs ${part.price.toFixed(2)}`;
+            document.getElementById("modal-desc").textContent = part.desc;
+            document.getElementById("modal-compatibility").textContent = part.compatibility;
+
+            const addBtn = document.getElementById("modal-add-btn");
+            addBtn.onclick = () => {
+                addToCart(part.id);
+                closePartModal();
+            };
+
+            const directMsg = `Hola *RepuestosBO*, me interesa el repuesto *[#${part.number} - ${part.brand.toUpperCase()}] ${part.name}* (Cód: ${part.code}) publicado a Bs ${part.price.toFixed(2)}. ¿Tienen disponibilidad?`;
+            document.getElementById("modal-wa-btn").href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(directMsg)}`;
+
+            modal.classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function closePartModal() {
+            document.getElementById("part-modal").classList.add("hidden");
+        }
+
+        // ==================== LÓGICA DEL CARRITO DE COMPRAS ====================
+        function saveCart() {
+            localStorage.setItem("repuestosbo_cart", JSON.stringify(cart));
+        }
+
+        function addToCart(partId) {
+            const existing = cart.find(item => item.id === partId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: partId, qty: 1 });
+            }
+            saveCart();
+            updateCartUI();
+            showToast("Repuesto agregado a tu cotización");
+        }
+
+        function updateQty(partId, delta) {
+            const idx = cart.findIndex(item => item.id === partId);
+            if (idx === -1) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            saveCart();
+            updateCartUI();
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById("cart-drawer");
+            if (open) {
+                updateCartUI();
+                drawer.classList.remove("hidden");
+            } else {
+                drawer.classList.add("hidden");
+            }
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById("cart-badge");
+            const container = document.getElementById("cart-items-container");
+            const footer = document.getElementById("cart-footer");
+            const totalEl = document.getElementById("cart-total");
+
+            const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+            badge.textContent = totalItems;
+
+            if (cart.length === 0) {
+                footer.classList.add("hidden");
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+                        <div class="bg-slate-100 p-4 rounded-full mb-3">
+                            <i data-lucide="shopping-cart" class="w-8 h-8 text-slate-400"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-sm">Tu lista está vacía</h4>
+                        <p class="text-xs text-slate-500 mt-1">Selecciona una marca y agrega los repuestos que deseas cotizar por WhatsApp.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            footer.classList.remove("hidden");
+            let totalAmount = 0;
+
+            container.innerHTML = cart.map(item => {
+                const part = PARTS.find(p => p.id === item.id);
+                if (!part) return "";
+                const subtotal = part.price * item.qty;
+                totalAmount += subtotal;
+
+                return `
+                    <div class="flex items-center gap-3 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
+                        <img src="${getPartImageSrc(part)}" onerror="handleImageFallback(this, '${part.number}', '${part.fallbackImage}');" alt="${part.name}" class="w-16 h-16 rounded-xl object-cover bg-slate-200 shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <span class="text-[10px] font-bold uppercase text-amber-600">#${part.number} • ${part.brand}</span>
+                            <h5 class="text-xs font-bold text-slate-900 truncate">${part.name}</h5>
+                            <p class="text-xs font-extrabold text-emerald-600 mt-0.5">Bs ${subtotal.toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center space-x-1.5 bg-white border border-slate-200 rounded-xl p-1">
+                            <button onclick="updateQty('${part.id}', -1)" class="w-6 h-6 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">-</button>
+                            <span class="text-xs font-extrabold w-5 text-center">${item.qty}</span>
+                            <button onclick="updateQty('${part.id}', 1)" class="w-6 h-6 flex items-center justify-center rounded-lg bg-slate-900 text-white font-bold text-xs">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            totalEl.textContent = `Bs ${totalAmount.toFixed(2)}`;
+            if (typeof lucide !== "undefined") {
+                lucide.createIcons();
+            }
+        }
+
+        function sendWhatsAppQuote() {
+            if (cart.length === 0) return;
+
+            const clientName = document.getElementById("client-name").value.trim();
+            const clientCity = document.getElementById("client-city").value;
+
+            let total = 0;
+            let lines = [];
+            lines.push("Hola *RepuestosBO* 🇧🇴, solicito cotización de los siguientes repuestos:");
+            lines.push("");
+
+            cart.forEach((item, idx) => {
+                const part = PARTS.find(p => p.id === item.id);
+                if (!part) return;
+                const sub = part.price * item.qty;
+                total += sub;
+                lines.push(`${idx + 1}. *[${part.brand.toUpperCase()} - #${part.number}]* ${part.name}`);
+                lines.push(`   • Cód: ${part.code} | Cant: ${item.qty} | Bs ${sub.toFixed(2)}`);
+            });
+
+            lines.push("");
+            lines.push(`*TOTAL ESTIMADO:* Bs ${total.toFixed(2)}`);
+            if (clientName) lines.push(`*Cliente:* ${clientName}`);
+            lines.push(`*Ciudad / Envío:* ${clientCity}`);
+
+            const waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
+            window.open(waUrl, "_blank");
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-msg").textContent = msg;
+            toast.classList.remove("opacity-0");
+            setTimeout(() => {
+                toast.classList.add("opacity-0");
+            }, 2200);
+        }
+
+        // Inicialización automática de la aplicación
+        function initApp() {
+            renderBrands();
+            updateCartUI();
+            if (typeof lucide !== "undefined") {
+                lucide.createIcons();
+            }
+            if (GOOGLE_SHEET_CSV_URL && GOOGLE_SHEET_CSV_URL.trim() !== "") {
+                syncWithGoogleSheets(GOOGLE_SHEET_CSV_URL.trim());
+            }
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
