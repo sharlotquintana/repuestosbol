@@ -57,7 +57,7 @@
                 <!-- Centro Superior: Logotipo Exclusivo RepuestosBO -->
                 <button onclick="navigateTo('home')" class="flex flex-col items-center justify-center focus:outline-none group mx-auto">
                     <div class="flex items-center space-x-2">
-                        <!-- Isotipo SVG Automotriz (Pistón / Engranaje + Escudo) -->
+                        <!-- Isotipo SVG Automotriz -->
                         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-600 p-0.5 shadow-lg shadow-amber-500/20 group-active:scale-95 transition">
                             <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
                                 <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -137,7 +137,7 @@
                 </div>
             </div>
 
-            <!-- Grid de 10 Marcas (Optimizado para Celular: 2 columnas en móvil, 3-5 en tablet/desktop) -->
+            <!-- Grid de 10 Marcas -->
             <div id="brands-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
                 <!-- 1. TOYOTA -->
                 <button onclick="navigateTo('brand', 'toyota')" class="group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-amber-500/60 shadow-xl text-left flex flex-col justify-end h-44 sm:h-48 transition active:scale-95 focus:outline-none">
@@ -360,7 +360,7 @@
                 </div>
             </div>
 
-            <!-- Filtro de Categorías de Repuestos (Scroll Horizontal Táctil) -->
+            <!-- Filtro de Categorías de Repuestos -->
             <div id="category-filters" class="flex items-center space-x-2 overflow-x-auto no-scrollbar py-1">
                 <!-- Botones de categorías generados por JS -->
             </div>
@@ -452,7 +452,6 @@
 
             <!-- Footer Carrito: Datos del Cliente + Botón WhatsApp -->
             <div id="cart-footer" class="p-4 bg-slate-50 border-t border-slate-200 space-y-3">
-                <!-- Datos opcionales para cotización más rápida -->
                 <div class="grid grid-cols-2 gap-2">
                     <input type="text" id="client-name" placeholder="Tu Nombre (Opcional)" class="text-xs bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-amber-500">
                     <select id="client-city" class="text-xs bg-white border border-slate-300 rounded-xl px-2.5 py-2 focus:outline-none focus:border-amber-500 text-slate-700">
@@ -731,15 +730,55 @@
         let searchQuery = "";
         let cart = JSON.parse(localStorage.getItem("repuestosbo_cart") || "[]");
 
+        // Normaliza cualquier variación del nombre de marca a su id oficial
+        function normalizeBrandId(rawBrand) {
+            if (!rawBrand) return "";
+            const clean = String(rawBrand)
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]/g, "")
+                .trim();
+
+            if (!clean) return "";
+            if (clean.includes("toyota")) return "toyota";
+            if (clean.includes("suzuki")) return "suzuki";
+            if (clean.includes("nissan")) return "nissan";
+            if (clean.includes("hyundai")) return "hyundai";
+            if (clean.includes("foton")) return "foton";
+            if (clean.includes("kinglong") || clean.includes("king")) return "kinglong";
+            if (clean.includes("ford")) return "ford";
+            if (clean.includes("volkswagen") || clean === "vw") return "volkswagen";
+            if (clean.includes("mercedes") || clean.includes("benz")) return "mercedes-benz";
+            if (clean.includes("volvo")) return "volvo";
+
+            // Si puso una marca nueva en el sheet, crear su id limpio
+            return clean;
+        }
+
         // Obtener ruta de imagen por número, enlace directo de Google Drive o respaldo
         function getPartImageSrc(part) {
+            if (part.photo) {
+                const rawPhoto = String(part.photo).trim();
+                const driveMatch = rawPhoto.match(/[-\w]{25,}/);
+                if (rawPhoto.includes("drive.google.com") && driveMatch) {
+                    return `https://drive.google.com/thumbnail?id=${driveMatch[0]}&sz=w800`;
+                }
+                if (/^[-\w]{25,}$/.test(rawPhoto)) {
+                    return `https://drive.google.com/thumbnail?id=${rawPhoto}&sz=w800`;
+                }
+                if (/^https?:\/\//i.test(rawPhoto)) {
+                    return rawPhoto;
+                }
+                return `${IMAGES_FOLDER}${rawPhoto.replace(/^\/+/, "")}`;
+            }
             if (part.number) {
                 return `${IMAGES_FOLDER}${part.number}.jpg`;
             }
             return part.fallbackImage || "https://placehold.co/600x400/1e293b/f59e0b?text=Repuesto";
         }
 
-        // Manejo inteligente de respaldo de imagen (intenta .jpg -> .png -> .jpeg -> imagen por defecto)
+        // Manejo inteligente de respaldo de imagen (.jpg -> .png -> .jpeg -> imagen por defecto)
         function handleImageFallback(imgEl, partNumber, fallbackUrl) {
             const step = parseInt(imgEl.dataset.retry || "0", 10);
             if (partNumber && step === 0) {
@@ -754,6 +793,7 @@
             }
         }
 
+        // Convierte el CSV de Google Sheets a repuestos (ACEPTA FILAS INCOMPLETAS siempre que tengan número/código)
         function parseCSVToParts(csv) {
             const lines = csv.split(/\r?\n/).filter(line => line.trim() !== "");
             if (lines.length < 2) return [];
@@ -777,44 +817,87 @@
                 return res;
             };
 
-            const headers = splitRow(lines[0]).map(h => h.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
-            const idxNum = headers.findIndex(h => h.includes("num") || h.includes("id"));
+            const headers = splitRow(lines[0]).map(h =>
+                h.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim()
+            );
+
+            const idxNum = headers.findIndex(h => h.includes("num") || h === "id" || h.includes("nro") || h.includes("item"));
             const idxBrand = headers.findIndex(h => h.includes("marc"));
             const idxCat = headers.findIndex(h => h.includes("cat"));
             const idxCode = headers.findIndex(h => h.includes("cod"));
-            const idxName = headers.findIndex(h => h.includes("nom") || h.includes("repuesto"));
-            const idxPrice = headers.findIndex(h => h.includes("prec"));
-            const idxComp = headers.findIndex(h => h.includes("comp") || h.includes("mod"));
-            const idxDesc = headers.findIndex(h => h.includes("det") || h.includes("desc"));
+            const idxName = headers.findIndex(h => h.includes("nom") || h.includes("repuesto") || h.includes("titulo"));
+            const idxPrice = headers.findIndex(h => h.includes("prec") || h.includes("bs"));
+            const idxComp = headers.findIndex(h => h.includes("comp") || h.includes("mod") || h.includes("auto"));
+            const idxDesc = headers.findIndex(h => h.includes("det") || h.includes("desc") || h.includes("obs"));
+            const idxPhoto = headers.findIndex(h => h.includes("fot") || h.includes("img") || h.includes("imag") || h.includes("link") || h.includes("url"));
 
             const items = [];
             for (let i = 1; i < lines.length; i++) {
                 const cols = splitRow(lines[i]);
-                if (cols.length < 3) continue;
+                // Ignorar filas completamente vacías
+                const hasAnyData = cols.some(c => c && c.trim() !== "");
+                if (!hasAnyData) continue;
 
-                const num = (idxNum >= 0 ? cols[idxNum] : String(i)).replace(/[^a-zA-Z0-9_-]/g, "");
-                const brandRaw = idxBrand >= 0 ? cols[idxBrand] : "";
-                const brandId = normalizeBrandId(brandRaw);
-                const name = idxName >= 0 ? cols[idxName] : "";
-                if (!brandId || !name) continue;
+                const rawNum = idxNum >= 0 ? (cols[idxNum] || "") : "";
+                const numClean = rawNum.replace(/^#/, "").trim();
+                const brandRaw = idxBrand >= 0 ? (cols[idxBrand] || "") : "";
+                const brandId = normalizeBrandId(brandRaw) || "toyota";
 
-                const priceRaw = idxPrice >= 0 ? cols[idxPrice].replace(/[^\d.,]/g, "").replace(",", ".") : "0";
+                // Si no hay número ni nombre ni marca, saltar fila en blanco
+                const nameRaw = idxName >= 0 ? (cols[idxName] || "").trim() : "";
+                const codeRaw = idxCode >= 0 ? (cols[idxCode] || "").trim() : "";
+                if (!numClean && !nameRaw && !brandRaw) continue;
+
+                const finalNumber = numClean || String(100 + i);
+                const finalName = nameRaw || `Repuesto #${finalNumber} (${brandId.toUpperCase()})`;
+
+                const priceRaw = idxPrice >= 0 ? (cols[idxPrice] || "").replace(/[^\d.,]/g, "").replace(",", ".") : "0";
                 const price = parseFloat(priceRaw) || 0;
 
+                const catVal = (idxCat >= 0 && cols[idxCat] && cols[idxCat].trim()) ? cols[idxCat].trim() : "General";
+                const codeVal = codeRaw || `COD-${finalNumber}`;
+                const compVal = (idxComp >= 0 && cols[idxComp] && cols[idxComp].trim()) ? cols[idxComp].trim() : "Consultar modelo en Oruro";
+                const descVal = (idxDesc >= 0 && cols[idxDesc] && cols[idxDesc].trim()) ? cols[idxDesc].trim() : "Registro en carga / consulta directa por WhatsApp al 64242297.";
+                const photoVal = (idxPhoto >= 0 && cols[idxPhoto]) ? cols[idxPhoto].trim() : "";
+
                 items.push({
-                    number: num || String(i),
-                    id: `${brandId}-${num || i}`,
+                    number: finalNumber,
+                    id: `${brandId}-${finalNumber}-${i}`,
                     brand: brandId,
-                    category: (idxCat >= 0 && cols[idxCat]) ? cols[idxCat] : "General",
-                    code: (idxCode >= 0 && cols[idxCode]) ? cols[idxCode] : `REF-${num || i}`,
-                    name: name,
+                    category: catVal,
+                    code: codeVal,
+                    name: finalName,
                     price: price,
-                    compatibility: (idxComp >= 0 && cols[idxComp]) ? cols[idxComp] : "Consultar modelo",
-                    desc: (idxDesc >= 0 && cols[idxDesc]) ? cols[idxDesc] : "Repuesto garantizado con envío desde Oruro a toda Bolivia.",
-                    fallbackImage: `https://placehold.co/600x400/1e293b/f59e0b?text=${encodeURIComponent(brandId.toUpperCase() + " #" + (num || i))}`
+                    compatibility: compVal,
+                    desc: descVal,
+                    photo: photoVal,
+                    fallbackImage: `https://placehold.co/600x400/1e293b/f59e0b?text=${encodeURIComponent(brandId.toUpperCase() + " #" + finalNumber)}`
                 });
             }
             return items;
+        }
+
+        // Sincroniza automáticamente con el CSV de Google Sheets
+        async function syncWithGoogleSheets(csvUrl) {
+            try {
+                const separator = csvUrl.includes("?") ? "&" : "?";
+                const bustUrl = `${csvUrl}${separator}_t=${Date.now()}`;
+                const response = await fetch(bustUrl, { cache: "no-store" });
+                if (!response.ok) return;
+                const csvText = await response.text();
+                const parsedParts = parseCSVToParts(csvText);
+                if (parsedParts.length > 0) {
+                    PARTS = parsedParts;
+                    renderBrands();
+                    if (!document.getElementById("view-brand").classList.contains("hidden")) {
+                        renderCategoryFilters();
+                        renderParts();
+                    }
+                    updateCartUI();
+                }
+            } catch (err) {
+                console.warn("No se pudo sincronizar Google Sheets en este momento:", err);
+            }
         }
 
         // ==================== RENDERIZADO DE MARCAS ====================
@@ -1002,7 +1085,7 @@
                         <div class="p-4">
                             <div class="flex items-center justify-between mb-1">
                                 <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">${part.brand}</span>
-                                <span class="text-base font-black text-emerald-400">Bs ${part.price.toFixed(2)}</span>
+                                <span class="text-base font-black text-emerald-400">${part.price > 0 ? 'Bs ' + part.price.toFixed(2) : 'A cotizar'}</span>
                             </div>
                             <h4 onclick="openPartModal('${part.id}')" class="font-bold text-white text-sm sm:text-base leading-snug cursor-pointer hover:text-amber-400 transition">
                                 ${part.name}
@@ -1045,7 +1128,7 @@
             document.getElementById("modal-category").textContent = part.category;
             document.getElementById("modal-code").textContent = `Cód: ${part.code}`;
             document.getElementById("modal-title").textContent = part.name;
-            document.getElementById("modal-price").textContent = `Bs ${part.price.toFixed(2)}`;
+            document.getElementById("modal-price").textContent = part.price > 0 ? `Bs ${part.price.toFixed(2)}` : "Consultar precio";
             document.getElementById("modal-desc").textContent = part.desc;
             document.getElementById("modal-compatibility").textContent = part.compatibility;
 
@@ -1055,7 +1138,8 @@
                 closePartModal();
             };
 
-            const directMsg = `Hola *RepuestosBO*, me interesa el repuesto *[#${part.number} - ${part.brand.toUpperCase()}] ${part.name}* (Cód: ${part.code}) publicado a Bs ${part.price.toFixed(2)}. ¿Tienen disponibilidad?`;
+            const priceText = part.price > 0 ? `Bs ${part.price.toFixed(2)}` : "precio por consultar";
+            const directMsg = `Hola *AutoPartesBO*, me interesa el repuesto *[#${part.number} - ${part.brand.toUpperCase()}] ${part.name}* (Cód: ${part.code}, ${priceText}). ¿Tienen disponibilidad?`;
             document.getElementById("modal-wa-btn").href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(directMsg)}`;
 
             modal.classList.remove("hidden");
@@ -1144,7 +1228,7 @@
                         <div class="flex-1 min-w-0">
                             <span class="text-[10px] font-bold uppercase text-amber-600">#${part.number} • ${part.brand}</span>
                             <h5 class="text-xs font-bold text-slate-900 truncate">${part.name}</h5>
-                            <p class="text-xs font-extrabold text-emerald-600 mt-0.5">Bs ${subtotal.toFixed(2)}</p>
+                            <p class="text-xs font-extrabold text-emerald-600 mt-0.5">${subtotal > 0 ? 'Bs ' + subtotal.toFixed(2) : 'A cotizar'}</p>
                         </div>
                         <div class="flex items-center space-x-1.5 bg-white border border-slate-200 rounded-xl p-1">
                             <button onclick="updateQty('${part.id}', -1)" class="w-6 h-6 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">-</button>
@@ -1169,7 +1253,7 @@
 
             let total = 0;
             let lines = [];
-            lines.push("Hola *RepuestosBO* 🇧🇴, solicito cotización de los siguientes repuestos:");
+            lines.push("Hola *AutoPartesBO* 🇧🇴, solicito cotización de los siguientes repuestos:");
             lines.push("");
 
             cart.forEach((item, idx) => {
@@ -1178,7 +1262,7 @@
                 const sub = part.price * item.qty;
                 total += sub;
                 lines.push(`${idx + 1}. *[${part.brand.toUpperCase()} - #${part.number}]* ${part.name}`);
-                lines.push(`   • Cód: ${part.code} | Cant: ${item.qty} | Bs ${sub.toFixed(2)}`);
+                lines.push(`   • Cód: ${part.code} | Cant: ${item.qty} | ${sub > 0 ? 'Bs ' + sub.toFixed(2) : 'A cotizar'}`);
             });
 
             lines.push("");
